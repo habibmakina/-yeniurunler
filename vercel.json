@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/habib_win_eurasia_2026_yeni_urunler(.*)", "destination": "https://habibmakina.com.tr/yeni-urunler", "permanent": true }
+  ]
+}
