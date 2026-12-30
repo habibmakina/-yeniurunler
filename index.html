@@ -26,6 +26,16 @@ body.bant-gitti .nav-fuar{opacity:1;visibility:visible}
 .nav-fuar .nf-yer small{display:block;font-weight:600;color:#666;font-size:13px}
 .nav-fuar .nf-cta{background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:6px;font-size:15px;white-space:nowrap}
 @media(max-width:600px){.nav{padding:6px 12px!important}.nav{gap:8px!important}.nav-logo{min-width:0;flex:0 1 auto}.nav-logo img{height:auto!important;width:100%;max-width:40vw;flex-shrink:1}.nav-fuar{gap:8px;flex-shrink:0}.nav-fuar .nf-yer{font-size:13px;white-space:nowrap}.nav-fuar .nf-yer small{font-size:11px}.nav-fuar .nf-ayr{display:none}.nav-fuar .nf-yer2{display:block}.nav-fuar .nf-cta{padding:8px 10px;font-size:13px}}
+.group-title{position:static!important}
+.bolum-sekme{position:sticky;top:var(--navh,127px);z-index:98;display:flex;gap:8px;overflow-x:auto;padding:10px 20px;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.05);scrollbar-width:none}
+.bolum-sekme::-webkit-scrollbar{display:none}
+.bolum-sekme a{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #e2e8f0;border-radius:9999px;font-size:14px;font-weight:700;color:#0b0940;text-decoration:none;white-space:nowrap;background:#fff}
+.bolum-sekme a b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fdecec;color:#aa2323;font-size:12px}
+.bolum-sekme a.aktif{background:#aa2323;border-color:#aa2323;color:#fff}
+.bolum-sekme a.aktif b{background:#fff;color:#aa2323}
+.bolum-sekme a.gecti b{background:#aa2323;color:#fff}
+@media(min-width:601px){.bolum-sekme{justify-content:safe center;gap:6px}.bolum-sekme a{font-size:13px;padding:6px 10px}}
+@media(max-width:600px){.bolum-sekme{padding:8px 12px}.bolum-sekme a{font-size:13px;padding:6px 11px}}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:3px solid var(--red);background:#fff;position:sticky;top:0;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,0.08);gap:12px}
 .nav-logo img{height:108px;width:auto;object-fit:contain;flex-shrink:0}
 .nav-badge{background:var(--red);color:#fff;font-family:"Bebas Neue",cursive;font-size:1.8rem;font-weight:700;letter-spacing:3px;padding:8px 18px;border-radius:3px;text-align:center;line-height:1.1;text-transform:uppercase;white-space:nowrap}
@@ -166,5 +176,12 @@ h();addEventListener('resize',h);
 document.querySelectorAll('.group-title').forEach(function(t){var c=0,e=t.nextElementSibling;while(e&&!e.classList.contains('group-title')){if(e.classList.contains('mc'))c++;e=e.nextElementSibling;}var s=t.querySelector('.sayi');if(s&&c)s.textContent=c+' ürün';});})();
 </script>
 <script>(function(){var b=document.querySelector(".fuar-bant");if(!b||!("IntersectionObserver" in window)){document.body.classList.add("bant-gitti");return;}new IntersectionObserver(function(e){document.body.classList.toggle("bant-gitti",!e[0].isIntersecting);}).observe(b);})();</script>
+<script>(function(){var g=[].slice.call(document.querySelectorAll('.group-title'));if(!g.length)return;var bar=document.createElement('nav');bar.className='bolum-sekme';bar.setAttribute('aria-label','Bölümler');
+var nav=document.querySelector('.nav');var links=g.map(function(t,i){t.id='bolum-'+(i+1);var a=document.createElement('a');a.href='#'+t.id;a.innerHTML='<b>'+(i+1)+'</b>'+t.querySelector('h2').textContent;
+a.addEventListener('click',function(e){e.preventDefault();var o=(nav?nav.offsetHeight:0)+bar.offsetHeight+8;scrollTo({top:t.getBoundingClientRect().top+scrollY-o,behavior:'smooth'});});bar.appendChild(a);return a;});
+var grid=document.querySelector('.grid');grid.parentNode.insertBefore(bar,grid);var son=-1;
+function f(){var o=(nav?nav.offsetHeight:0)+bar.offsetHeight+20,k=0;g.forEach(function(t,i){if(t.getBoundingClientRect().top<=o)k=i;});if(k===son)return;son=k;
+links.forEach(function(a,i){a.classList.toggle('aktif',i===k);a.classList.toggle('gecti',i<k);});var a=links[k];bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script>
 </body>
 </html>
