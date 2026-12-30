@@ -36,6 +36,16 @@ body.bant-gitti .nav-fuar{opacity:1;visibility:visible}
 .bolum-sekme a.gecti b{background:#aa2323;color:#fff}
 @media(min-width:601px){.bolum-sekme{justify-content:safe center;gap:6px}.bolum-sekme a{font-size:13px;padding:6px 10px}}
 @media(max-width:600px){.bolum-sekme{padding:8px 12px}.bolum-sekme a{font-size:13px;padding:6px 11px}}
+.group-title{position:static!important}
+.bolum-sekme{position:sticky;top:var(--navh,127px);z-index:98;display:flex;gap:8px;overflow-x:auto;padding:10px 20px;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.05);scrollbar-width:none}
+.bolum-sekme::-webkit-scrollbar{display:none}
+.bolum-sekme a{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #e2e8f0;border-radius:9999px;font-size:14px;font-weight:700;color:#0b0940;text-decoration:none;white-space:nowrap;background:#fff}
+.bolum-sekme a b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fdecec;color:#aa2323;font-size:12px}
+.bolum-sekme a.aktif{background:#aa2323;border-color:#aa2323;color:#fff}
+.bolum-sekme a.aktif b{background:#fff;color:#aa2323}
+.bolum-sekme a.gecti b{background:#aa2323;color:#fff}
+@media(min-width:601px){.bolum-sekme{justify-content:safe center;gap:6px}.bolum-sekme a{font-size:13px;padding:6px 10px}}
+@media(max-width:600px){.bolum-sekme{padding:8px 12px}.bolum-sekme a{font-size:13px;padding:6px 11px}}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:3px solid var(--red);background:#fff;position:sticky;top:0;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,0.08);gap:12px}
 .nav-logo img{height:108px;width:auto;object-fit:contain;flex-shrink:0}
 .nav-badge{background:var(--red);color:#fff;font-family:"Bebas Neue",cursive;font-size:1.8rem;font-weight:700;letter-spacing:3px;padding:8px 18px;border-radius:3px;text-align:center;line-height:1.1;text-transform:uppercase;white-space:nowrap}
@@ -181,6 +191,15 @@ var nav=document.querySelector('.nav');var links=g.map(function(t,i){t.id='bolum
 a.addEventListener('click',function(e){e.preventDefault();var o=(nav?nav.offsetHeight:0)+bar.offsetHeight+8;scrollTo({top:t.getBoundingClientRect().top+scrollY-o,behavior:'smooth'});});bar.appendChild(a);return a;});
 var grid=document.querySelector('.grid');grid.parentNode.insertBefore(bar,grid);var son=-1;
 function f(){var o=(nav?nav.offsetHeight:0)+bar.offsetHeight+20,k=0;g.forEach(function(t,i){if(t.getBoundingClientRect().top<=o)k=i;});if(k===son)return;son=k;
+links.forEach(function(a,i){a.classList.toggle('aktif',i===k);a.classList.toggle('gecti',i<k);});var a=links[k];bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script>
+<script>(function(){var g=[].slice.call(document.querySelectorAll('.group-title'));if(!g.length)return;var bar=document.createElement('nav');bar.className='bolum-sekme';bar.setAttribute('aria-label','Bölümler');
+var nav=document.querySelector('.nav');var links=g.map(function(t,i){t.id='bolum-'+(i+1);var a=document.createElement('a');a.href='#'+t.id;a.innerHTML='<b>'+(i+1)+'</b>'+t.querySelector('h2').textContent;
+a.addEventListener('click',function(e){e.preventDefault();kilit=i;kz=Date.now()+1200;son=-1;f();var o=(nav?nav.offsetHeight:0)+bar.offsetHeight+8;scrollTo({top:t.getBoundingClientRect().top+scrollY-o,behavior:'smooth'});});bar.appendChild(a);return a;});
+var grid=document.querySelector('.grid');grid.parentNode.insertBefore(bar,grid);var son=-1,kilit=-1,kz=0;
+function f(){var o=(nav?nav.offsetHeight:0)+bar.offsetHeight+20,k=0;g.forEach(function(t,i){if(t.getBoundingClientRect().top<=o)k=i;});
+var dip=innerHeight+scrollY>=document.documentElement.scrollHeight-4;if(dip){g.forEach(function(t,i){if(t.getBoundingClientRect().top<innerHeight)k=i;});}
+if(kilit>=0&&Date.now()<kz)k=kilit;if(k===son)return;son=k;
 links.forEach(function(a,i){a.classList.toggle('aktif',i===k);a.classList.toggle('gecti',i<k);});var a=links[k];bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script>
 </body>
